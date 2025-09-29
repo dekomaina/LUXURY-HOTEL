@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuxuryStay Hotel | Ultimate Comfort Awaits</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: #2c3e50;
+      color: white;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #f39c12;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80') no-repeat center center/cover;
+      background-attachment: fixed;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-top: 70px;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 20px;
+      max-width: 900px;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .hero .subtitle {
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+
+    .btn {
+      display: inline-block;
+      background: #e67e22;
+      color: white;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: #d35400;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 5%;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    /* Rooms */
+    .rooms {
+      background: #f9f9f9;
+    }
+
+    .room-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .room-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 300px;
+      transition: transform 0.3s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .room-card h3 {
+      padding: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .room-card p {
+      padding: 0 1rem 1.5rem;
+      color: #7f8c8d;
+    }
+
+    /* Gallery */
+    .gallery {
+      background: white;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .image-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+
+    .image-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Contact Form — ENHANCED "PAGE" */
+    .contact {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 6rem 5%;
+      text-align: center;
+    }
+
+    .contact-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 3rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .booking-form {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2.5rem;
+      border-radius: 15px;
+      color: #333;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      flex: 1 1 300px;
+    }
+
+    .full-width {
+      flex: 1 1 100%;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #f39c12;
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.2);
+    }
+
+    .booking-form .btn {
+      width: 100%;
+      margin-top: 1.5rem;
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 1.1rem 2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .booking-form .btn:hover {
+      background: #d35400;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: #1a252f;
+      color: white;
+      text-align: center;
+      padding: 2.5rem 5%;
+      margin-top: 3rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        flex-direction: column;
+        background: #2c3e50;
+        top: 70px;
+        right: -100%;
+        width: 70%;
+        height: calc(100vh - 70px);
+        padding: 2rem;
+        transition: 0.5s;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 2rem;
+        z-index: 1001;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.2rem;
+      }
+
+      .room-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .room-card {
+        width: 90%;
+      }
+
+      .form-row {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">🏨 LuxuryStay</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Luxury Redefined</h1>
+      <p class="subtitle">Where elegance meets comfort. Escape to paradise with panoramic views, world-class service, and unforgettable moments.</p>
+      <a href="#contact" class="btn">Reserve Your Stay →</a>
+    </div>
+  </section>
+
+
+  <div>
+    <h1 style="justify-content: center;">About us</h1>
+
+
+    <p  style="color: #2a5298;font-weight: bold;">To arrive here is not merely to check in; it is to cross a threshold into a world conceived for the exceptional. Luxary Hotel is more than a destination—it is a narrative woven from the threads of unparalleled location, architectural grace, and an unwavering, discreet commitment to the art of hospitality. We exist not in the heart of the city, but as its very soul, offering a sanctuary where the frenetic pace of the world outside yields to a profound and cultivated calm.
+
+From the moment you approach, the journey begins. Perhaps it is the hushed stillness of our courtyard, the scent of night-blooming jasmine on the evening air, or the first glimpse of a lobby where contemporary design dialogues effortlessly with cherished heritage. Our spaces are conceived not as rooms, but as private residences in the sky, each a canvas of curated textures, bespoke furnishings, and sweeping vistas that frame the city like a living masterpiece. Here, light is an element of design, and silence is a luxury in itself.</p>
+  </div>
+
+  <!-- Rooms Section -->
+  <section id="rooms" class="rooms">
+    <h2>Our Exquisite Rooms</h2>
+    <div class="room-cards">
+      <div class="room-card">
+        <img src="./img/2ab21fd529cc8080fc5e71e3dad01cb7.jpg">
+        <h3>Deluxe Room</h3>
+        <p>$199 / night • King Bed • Free WiFi • Ocean View</p>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250&q=80" alt="Suite Room">
+        <h3>Suite Room</h3>
+        <p>$349 / night • Jacuzzi • Lounge • 24-hr Room Service</p>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250&q=80" alt="Family Room">
+        <h3>Family Room</h3>
+        <p>$249 / night • 2 Queen Beds • Kid-Friendly • Pool Access</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery">
+    <h2>Explore Our Hotel</h2>
+    <div class="image-grid">
+      <img src="./img/2135b4092b2569229ce2898f0e57679a.jpg">
+      <img src="./img/ht.jpg">
+      <img src="./img/htr.jpg">
+      <img src="./img/r2.jpg">
+      <img src="./img/2ab21fd529cc8080fc5e71e3dad01cb7.jpg" alt="Modern Gym">
+      <img src="./img/r1.jpg">
+      <img src="./img/r4.jpg" alt="Modern Gym">
+      <img src="./img/r5.jpg">
+    </div>
+  </section>
+
+  <!-- Contact / Booking Form — FULL "PAGE" -->
+  <section id="contact" class="contact">
+    <div class="contact-container">
+      <h2>📞 Get In Touch or Book Directly</h2>
+      <p class="contact-subtitle">Our concierge is ready to assist you 24/7. Fill out the form and we’ll get back to you within 1 hour.</p>
+
+      <form class="booking-form" onsubmit="alert('✅ Thank you! Your booking request has been sent. We will contact you shortly.'); return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkin">Check-in Date</label>
+            <input type="date" id="checkin" required>
+          </div>
+          <div class="form-group">
+            <label for="checkout">Check-out Date</label>
+            <input type="date" id="checkout" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guests">Guests</label>
+            <select id="guests" required>
+              <option value="">Select Guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="room">Room Type</label>
+            <select id="room" required>
+              <option value="">Select Room</option>
+              <option value="deluxe">Deluxe Room</option>
+              <option value="suite">Suite Room</option>
+              <option value="family">Family Room</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="message">Special Requests (Optional)</label>
+          <textarea id="message" rows="4" placeholder="E.g. early check-in, anniversary setup, dietary needs..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">✨ Confirm Reservation</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 LuxuryStay Hotel. All rights reserved.</p>
+    <p>📍 Nairobi,Kasarani • 📧 info@luxurystay.com •+254743524088</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Smooth Scroll + Close Mobile Menu on Link Click
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 70, // Offset for fixed navbar
+            behavior: 'smooth'
+          });
+
+          // Close mobile menu if open
+          if (navLinks.classList.contains('active')) {
+            navLinks.classList.remove('active');
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
